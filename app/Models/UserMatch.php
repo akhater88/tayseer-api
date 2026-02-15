@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-class Match extends Model
+class UserMatch extends Model
 {
     use HasFactory;
+
+    protected $table = 'matches';
 
     protected $fillable = [
         'user_1_id',
@@ -40,7 +42,7 @@ class Match extends Model
 
     public function chatRequest(): HasOne
     {
-        return $this->hasOne(ChatRequest::class);
+        return $this->hasOne(ChatRequest::class, 'match_id');
     }
 
     // ==================== SCOPES ====================

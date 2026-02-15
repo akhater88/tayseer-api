@@ -97,8 +97,8 @@ class OtpCode extends Model
             ->where('is_used', false)
             ->update(['is_used' => true]);
 
-        $length = config('tayseer.otp.length', 6);
-        $expiry = config('tayseer.otp.expiry_minutes', 5);
+        $length = (int) config('tayseer.otp.length', 6);
+        $expiry = (int) config('tayseer.otp.expiry_minutes', 5);
 
         return static::create([
             'phone' => $phone,

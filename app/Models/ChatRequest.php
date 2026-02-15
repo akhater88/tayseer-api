@@ -36,7 +36,7 @@ class ChatRequest extends Model
 
     public function match(): BelongsTo
     {
-        return $this->belongsTo(Match::class);
+        return $this->belongsTo(UserMatch::class, 'match_id');
     }
 
     public function requester(): BelongsTo
