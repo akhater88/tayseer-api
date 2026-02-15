@@ -10,7 +10,7 @@ use App\Http\Resources\UserResource;
 use App\Models\ChatRequest;
 use App\Models\Guardian;
 use App\Models\GuardianInvitation;
-use App\Models\Match as MatchModel;
+use App\Models\UserMatch;
 use App\Services\GuardianService;
 use App\Services\InfobipService;
 use Illuminate\Http\JsonResponse;
@@ -32,7 +32,7 @@ class MatchController extends Controller
         $user = $request->user();
         $perPage = min($request->query('per_page', 20), 50);
 
-        $matches = MatchModel::query()
+        $matches = UserMatch::query()
             ->with(['user1.profile', 'user1.primaryPhoto', 'user2.profile', 'user2.primaryPhoto', 'chatRequest'])
             ->forUser($user)
             ->active()
@@ -64,7 +64,7 @@ class MatchController extends Controller
     /**
      * Get single match details
      */
-    public function show(Request $request, MatchModel $match): JsonResponse
+    public function show(Request $request, UserMatch $match): JsonResponse
     {
         $user = $request->user();
 
@@ -91,7 +91,7 @@ class MatchController extends Controller
     /**
      * Request to start chat
      */
-    public function requestChat(Request $request, MatchModel $match): JsonResponse
+    public function requestChat(Request $request, UserMatch $match): JsonResponse
     {
         $user = $request->user();
 
@@ -167,7 +167,7 @@ class MatchController extends Controller
     /**
      * Respond to chat request
      */
-    public function respondToChatRequest(Request $request, MatchModel $match): JsonResponse
+    public function respondToChatRequest(Request $request, UserMatch $match): JsonResponse
     {
         $request->validate([
             'action' => 'required|string|in:accept,reject',
